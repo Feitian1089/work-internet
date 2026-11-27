@@ -387,7 +387,7 @@ tbody tr:hover .stick1{background:var(--panel2)}
 .modal footer{padding:12px 18px;border-top:1px solid var(--line2);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .toast-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:400;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;padding-bottom:env(safe-area-inset-bottom)}
 .toast{background:rgba(24,28,36,.94);color:#fff;padding:9px 16px;border-radius:22px;font-size:14px;box-shadow:var(--shadow2);animation:tin .2s ease}
-.toast.ok{background:#1f7a48}.toast.err{background:#b3302f}
+.toast.ok{background:#1f7a48}.toast.err{background:#b3302f}.toast.warn{background:#b26a00}
 @keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .savedot{font-size:12px;color:var(--tx3);display:flex;align-items:center;gap:5px}
 .savedot i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block}
@@ -3142,7 +3142,7 @@ function scList(){
   var cur=UI.sel.exId&&examById(UI.sel.exId);
   if(cur&&cur.classId!==c.id)cur=null;
   if(!cur)cur=list[0];
-  return '<div class="card"><h3>'+icon('chart',18)+'考试 · '+h(c.name)+'<span class="grow"></span>'+
+  return scoreBackupCard(c,cur)+'<div class="card"><h3>'+icon('chart',18)+'考试 · '+h(c.name)+'<span class="grow"></span>'+
     '<button class="btn pri sm" onclick="editExam()">'+icon('plus',15)+'新建考试</button></h3>'+
     (list.length?'<div class="tbwrap"><table><thead><tr><th class="stick1" style="width:150px">名称</th><th style="width:104px">日期</th><th class="num" style="width:60px">满分</th><th class="num" style="width:60px">权重</th>'+
       '<th class="num" style="width:70px">平均分</th><th class="num" style="width:70px">及格率</th><th class="num" style="width:70px">优秀率</th><th class="num" style="width:80px">未录入</th><th style="width:190px">操作</th></tr></thead><tbody>'+
@@ -3195,7 +3195,7 @@ function scEntry(e){
   return '<div class="card"><h3>'+icon('edit',18)+'录分 · '+h(e.name)+'<span class="grow"></span>'+
     '<button class="btn sm'+(miss.length?' danger':'')+'" onclick="scToggleMiss(\''+e.id+'\')">'+icon('eye',15)+(only?'显示全部':'只看未录入（'+miss.length+'）')+'</button>'+
     '<button class="btn sm pri" onclick="pasteScores(\''+e.id+'\')">'+icon('up',15)+'整列粘贴分数</button>'+
-    '<button class="btn sm" onclick="exportScores(\''+e.id+'\')">'+icon('down',15)+'导出</button>'+
+    '<button class="btn sm" onclick="scoreIOModal(\''+e.id+'\')">'+icon('down',15)+'导出 / 导入</button>'+
     '<button class="btn sm" onclick="printScores(\''+e.id+'\')">'+icon('print',15)+'打印</button></h3>'+
     '<div class="alert blue">'+icon('hand',18)+'<div class="grow">按学号顺序念分数，输完一个按 <b>回车</b> 自动跳到下一个。<b>不及格标红、优秀标绿</b>，一眼看到要盯谁。<br>从 Excel 里整列复制过来更快，点「整列粘贴分数」。</div></div>'+
     (miss.length?'<div class="alert orange">'+icon('bell',18)+'<div class="grow"><b>还有 '+miss.length+' 人没录分数：</b>'+h(missNames)+'</div>'+
@@ -3291,7 +3291,7 @@ function exportScores(id){
   var e=examById(id),c=classById(e.classId);
   var rows=[['学号','姓名','总分'].concat((e.pts||[]).map(function(p){return p.name+'('+p.full+')'}))];
   studs(c).forEach(function(s){
-    var r=[s.no,sname(s),(e.scores&&e.scores[s.id]!=null)?e.scores[s.id]:''];
+    var r=[s.no,(s.name||sname(s)),(e.scores&&e.scores[s.id]!=null)?e.scores[s.id]:''];
     (e.pts||[]).forEach(function(p,i){r.push((e.pt&&e.pt[s.id])?(e.pt[s.id][i]==null?'':e.pt[s.id][i]):'')});
     rows.push(r);
   });
@@ -3507,6 +3507,305 @@ function printCmp(){
       names[k].map(function(e){var st=examStat(e);return [className(e.classId),st.cnt,st.avg,st.pass+'%',st.good+'%',st.max,st.min]}));
   });
   printHTML('班级成绩对比',inner);
+}
+
+/* ================= 成绩导入 / 导出（自己备份） ================= */
+/* 顶部备份卡片 */
+function scoreBackupCard(c,cur){
+  var eid=cur?cur.id:'';
+  return '<div class="card"><h3>'+icon('save',18)+'成绩导入 / 导出<span class="grow"></span>'+
+      '<span class="mini">自己备份，换电脑也能搬走</span></h3>'+
+    '<div class="alert blue">'+icon('check',18)+'<div class="grow">'+
+      '<b>导出 Excel</b>：一个文件里装全部班级和考试（每班一张总表＋每场考试一张明细），双击用 Excel / WPS 打开，适合存档、打印、交教务。<br>'+
+      '<b>导出 / 导入 JSON</b>：原样搬运，换电脑、换浏览器用这个最准。</div></div>'+
+    scoreIOButtons(eid,'c')+
+    '<div class="mini" style="margin-top:6px">导入分数时：本系统导出的 <b>.xls</b> 可直接选；如果自己在 Excel 里改过并存成了 <b>.xlsx</b>，请先「另存为 CSV」再导入。'+
+      (eid?'':'<br><b style="color:var(--orange)">还没有考试记录，导入分数要先新建一场考试。</b>')+'</div>'+
+  '</div>';
+}
+/* 按钮组（sfx 用来区分卡片里和弹窗里的 input id，避免重复） */
+function scoreIOButtons(eid,sfx){
+  sfx=sfx||'c';
+  var dis=eid?'':' disabled';
+  return '<div class="row" style="flex-wrap:wrap;gap:6px">'+
+    '<button class="btn pri" onclick="scoreExportExcel()">'+icon('down',15)+'导出 Excel（全部成绩）</button>'+
+    '<button class="btn" onclick="exportScores(\''+eid+'\')"'+dis+'>'+icon('down',15)+'导出 CSV（当前考试）</button>'+
+    '<button class="btn" onclick="scoreExportJSONScore()">'+icon('down',15)+'导出成绩 JSON</button>'+
+    '<input type="file" id="scImpFile_'+sfx+'" accept=".csv,.txt,.xls" style="display:none" onchange="scoreImportFile(\''+eid+'\',this.files[0])">'+
+    '<button class="btn" onclick="$(\'#scImpFile_'+sfx+'\').click()"'+dis+'>'+icon('up',15)+'导入 Excel/CSV</button>'+
+    '<input type="file" id="scJsonFile_'+sfx+'" accept=".json,application/json" style="display:none" onchange="scoreImportJSONScore(this.files[0])">'+
+    '<button class="btn" onclick="$(\'#scJsonFile_'+sfx+'\').click()">'+icon('up',15)+'导入成绩 JSON</button>'+
+    '<button class="btn" onclick="exportJSON()">'+icon('save',15)+'完整备份(.json)</button>'+
+  '</div>';
+}
+function scoreIOModal(id){
+  var e=examById(id);if(!e)return;
+  modal({title:'导出 / 导入 · '+e.name,cls:'wide',
+    body:'<div class="alert blue">'+icon('check',18)+'<div class="grow">'+
+      '「导出 Excel（全部成绩）」会把所有班级、所有考试打成一个 Excel 文件；「当前考试」只导这一次的分数表，方便单独发给别人。</div></div>'+
+      scoreIOButtons(id,'m')+
+      '<div class="mini" style="margin-top:8px">导入时按<b>姓名</b>对号入座；只有一列分数、没有姓名时，按<b>学号顺序</b>一一对应。已有的分数会被覆盖。</div>',
+    footer:'<button class="btn" onclick="closeModal()">关闭</button>'});
+}
+
+/* ---------- Excel（SpreadsheetML，无需任何外部库） ---------- */
+function xescX(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function sheetNameX(n){
+  var s=String(n==null?'':n).replace(/[\[\]\:\*\?\/\\]/g,'_').replace(/\s+/g,' ').trim().slice(0,28);
+  return s||'Sheet';
+}
+function xlsSheetX(name,head,rows,used){
+  used=used||{};
+  var base=sheetNameX(name), nm=base, k=2;
+  while(used[nm]){nm=sheetNameX(base.slice(0,25)+'('+k+')');k++}
+  used[nm]=1;
+  var out='<Worksheet ss:Name="'+xescX(nm)+'"><Table>';
+  out+='<Row>'+head.map(function(t){
+    return '<Cell ss:StyleID="hdr"><Data ss:Type="String">'+xescX(t)+'</Data></Cell>'}).join('')+'</Row>';
+  rows.forEach(function(r){
+    out+='<Row>'+r.map(function(v){
+      if(v==null||v==='')return '<Cell/>';
+      if(typeof v==='number'&&isFinite(v))return '<Cell><Data ss:Type="Number">'+v+'</Data></Cell>';
+      return '<Cell><Data ss:Type="String">'+xescX(v)+'</Data></Cell>';
+    }).join('')+'</Row>';
+  });
+  return out+'</Table></Worksheet>';
+}
+function scoreExportExcel(){
+  if(!DB.classes.length){toast('还没有班级');return}
+  var used={}, sheets='', infoRows=[];
+  DB.classes.forEach(function(c){
+    var list=sortBy(examsOf(c.id),function(e){return e.date});
+    if(!list.length)return;
+    var ss=studs(c);
+    var head=['学号','姓名'].concat(list.map(function(e){return e.name+'('+fmtD(e.date)+')'}));
+    var rows=ss.map(function(s){
+      return [String(s.no==null?'':s.no),String(s.name||'')].concat(list.map(function(e){
+        var v=e.scores?e.scores[s.id]:null;
+        return (v==null||v==='')?'':nb(v);
+      }));
+    });
+    rows.push(['','平均分'].concat(list.map(function(e){return examStat(e).avg})));
+    sheets+=xlsSheetX('总表_'+c.name,head,rows,used);
+    list.forEach(function(e){
+      var st=examStat(e);
+      var eh=['学号','姓名','总分'].concat((e.pts||[]).map(function(p){return p.name+'('+p.full+')'}));
+      var er=ss.map(function(s){
+        var v=e.scores?e.scores[s.id]:null;
+        var r=[String(s.no==null?'':s.no),String(s.name||''),(v==null||v==='')?'':nb(v)];
+        (e.pts||[]).forEach(function(p,i){
+          var pv=(e.pt&&e.pt[s.id])?e.pt[s.id][i]:null;
+          r.push(pv==null?'':nb(pv));
+        });
+        return r;
+      });
+      sheets+=xlsSheetX((DB.classes.length>1?c.name+'\u00b7':'')+e.name,eh,er,used);
+      infoRows.push([c.name,e.name,fmtD(e.date),nb(e.full,100),nb(e.weight,1),
+        st.cnt,st.avg,st.pass,st.good,(e.pts||[]).map(function(p){return p.name+':'+p.full}).join('，')]);
+    });
+  });
+  if(!sheets){toast('还没有考试数据可以导出');return}
+  var xml='<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'+
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"'+
+    ' xmlns:o="urn:schemas-microsoft-com:office:office"'+
+    ' xmlns:x="urn:schemas-microsoft-com:office:excel"'+
+    ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
+    '<Styles><Style ss:ID="hdr"><Font ss:Bold="1"/>'+
+      '<Interior ss:Color="#EAF1FB" ss:Pattern="Solid"/>'+
+      '<Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/></Style></Styles>'+
+    sheets+
+    xlsSheetX('考试信息',['班级','考试','日期','满分','权重','参考人数','平均分','及格率%','优秀率%','知识点'],infoRows,used)+
+    '</Workbook>';
+  dl('成绩备份_'+today()+'.xls',xml,'application/vnd.ms-excel');
+}
+
+/* ---------- 成绩专项 JSON 备份 / 恢复 ---------- */
+function scoreExportJSONScore(){
+  var obj={kind:'wb-score-backup',v:1,at:new Date().toISOString(),
+    meta:{pass:DB.meta.pass,good:DB.meta.good},exams:[]};
+  DB.exams.forEach(function(e){
+    var c=classById(e.classId);if(!c)return;
+    var sc={},pt={};
+    studs(c).forEach(function(s){
+      var k=String(s.name||'');
+      var v=e.scores?e.scores[s.id]:null;
+      if(v!=null&&v!=='')sc[k]=v;
+      if(e.pt&&e.pt[s.id])pt[k]=e.pt[s.id];
+    });
+    obj.exams.push({className:c.name,name:e.name,date:e.date,full:nb(e.full,100),
+      weight:nb(e.weight,1),pts:e.pts||[],scores:sc,pt:pt});
+  });
+  if(!obj.exams.length){toast('还没有考试数据');return}
+  dl('成绩备份_'+today()+'.json',JSON.stringify(obj,null,1),'application/json');
+}
+function scoreImportJSONScore(file){
+  if(!file)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var obj=JSON.parse(rd.result);
+      if(!obj||obj.kind!=='wb-score-backup'||!obj.exams)throw new Error('不是成绩备份文件');
+      var clsByName={};
+      DB.classes.forEach(function(c){clsByName[String(c.name||'').trim()]=c});
+      pushUndo('导入成绩备份');
+      var nEx=0,nSc=0,missC=[];
+      obj.exams.forEach(function(x){
+        var c=clsByName[String(x.className||'').trim()];
+        if(!c){if(missC.indexOf(x.className)<0)missC.push(x.className);return}
+        var e=DB.exams.filter(function(t){return t.classId===c.id&&t.name===x.name})[0];
+        if(!e){
+          e={id:uid(),classId:c.id,name:x.name,date:x.date||today(),full:nb(x.full,100),
+             weight:nb(x.weight,1),pts:x.pts||[],scores:{},pt:{}};
+          DB.exams.push(e);nEx++;
+        }
+        var byName={};
+        studs(c).forEach(function(s){byName[String(s.name||'').trim()]=s});
+        Object.keys(x.scores||{}).forEach(function(nm){
+          var s=byName[String(nm).trim()];
+          if(!s)return;
+          if(!e.scores)e.scores={};
+          e.scores[s.id]=nb(x.scores[nm]);nSc++;
+        });
+        Object.keys(x.pt||{}).forEach(function(nm){
+          var s=byName[String(nm).trim()];
+          if(!s)return;
+          if(!e.pt)e.pt={};
+          e.pt[s.id]=x.pt[nm];
+        });
+      });
+      save();render();
+      toast('已导入 '+nSc+' 个分数'+(nEx?'，新建 '+nEx+' 场考试':'')+
+        (missC.length?'；没找到班级：'+missC.slice(0,3).join('、'):''),'ok');
+    }catch(err){toast('导入失败：'+(err&&err.message||err),'err')}
+  };
+  rd.onerror=function(){toast('读取文件失败','err')};
+  rd.readAsText(file,'utf-8');
+}
+
+/* ---------- 导入分数（Excel .xls / CSV） ---------- */
+function scoreImportFile(id,file){
+  if(!file)return;
+  if(!id){toast('请先选一场考试再导入');return}
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{applyScoreImport(id,String(rd.result||''),file.name)}
+    catch(err){toast('导入失败：'+(err&&err.message||err),'err')}
+  };
+  rd.onerror=function(){toast('读取文件失败','err')};
+  rd.readAsText(file,'utf-8');
+}
+function parseXlsText(txt,examName,className){
+  var doc=new DOMParser().parseFromString(txt,'text/xml');
+  if(doc.getElementsByTagName('parsererror').length)throw new Error('Excel 文件读不出来，请在 Excel 里另存为 CSV 再导入');
+  var wss=doc.getElementsByTagName('Worksheet');
+  if(!wss.length)throw new Error('不是有效的 Excel 文件，请另存为 CSV 再导入');
+  function wsName(w){
+    var at=w.attributes||[];
+    for(var i=0;i<at.length;i++){
+      var ln=at[i].localName||at[i].name||'';
+      if(ln==='Name'||ln.indexOf(':Name')>=0)return String(at[i].value||'');
+    }
+    return '';
+  }
+  /* 给每个工作表打分：含考试名优先，含班级名加分（多班同名考试时不会挑错） */
+  function wsScore(nm){
+    var s=0;
+    if(!nm)return s;
+    if(examName){
+      if(nm.indexOf(examName)>=0)s+=3;
+      else if(examName.indexOf(nm)>=0)s+=2;      /* 表名被截断 */
+      else{
+        var k=0;
+        while(k<nm.length&&k<examName.length&&nm.charAt(k)===examName.charAt(k))k++;
+        if(k>=8)s+=1;
+      }
+    }
+    if(className&&nm.indexOf(className)>=0)s+=2;
+    return s;
+  }
+  var pick=wss[0],best=wsScore(wsName(wss[0]));
+  for(var i=1;i<wss.length;i++){
+    var sc=wsScore(wsName(wss[i]));
+    if(sc>best){best=sc;pick=wss[i]}
+  }
+  var rows=[],rws=pick.getElementsByTagName('Row');
+  for(var r=0;r<rws.length;r++){
+    var cells=rws[r].getElementsByTagName('Cell'),row=[];
+    for(var ci=0;ci<cells.length;ci++){
+      var ds=cells[ci].getElementsByTagName('Data');
+      row.push(ds.length?String(ds[0].textContent||'').trim():'');
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+function applyScoreImport(id,text,fname){
+  var e=examById(id);if(!e)return;
+  var c=classById(e.classId);if(!c)return;
+  var ss=studs(c);
+  text=String(text||'').replace(/^\ufeff/,'');
+  var rows=(/^\s*</.test(text)?parseXlsText(text,e.name,c.name):parseTable(text))
+    .filter(function(r){return r&&r.join('').replace(/\s/g,'')!==''});
+  if(!rows.length){
+    toast('文件里没读到数据。若是 .xlsx，请在 Excel 里「另存为 CSV」再导入','err');
+    return;
+  }
+  var byName={},byNo={};
+  ss.forEach(function(s){
+    byName[String(s.name||'').trim()]=s;
+    if(s.no!=null&&String(s.no).trim()!=='')byNo[String(s.no).trim()]=s;
+  });
+  /* 找表头（前 3 行里出现 姓名 / 学号 / 总分 的那行） */
+  var hdr=null,hi=-1;
+  for(var i=0;i<Math.min(rows.length,3);i++){
+    var r0=rows[i].map(function(x){return String(x).trim()});
+    if(r0.some(function(x){return x==='姓名'||x==='学号'||x==='总分'})){hdr=r0;hi=i;break}
+  }
+  var nameCol=-1,noCol=-1,scoreCol=-1;
+  if(hdr)hdr.forEach(function(x,j){
+    if(nameCol<0&&x.indexOf('姓名')>=0)nameCol=j;
+    if(noCol<0&&x==='学号')noCol=j;
+    if(scoreCol<0&&/(总分|分数|得分)/.test(x))scoreCol=j;
+  });
+  var data=hdr?rows.slice(hi+1):rows;
+  if(!data.length){toast('只有表头，没有分数');return}
+  pushUndo('导入分数');
+  if(!e.scores)e.scores={};
+  var okn=0,bad=[];
+  function put(s,v){e.scores[s.id]=Math.min(nb(e.full,100),Math.max(0,v));okn++}
+  if(scoreCol>=0&&(nameCol>=0||noCol>=0)){
+    data.forEach(function(r){
+      var nm=nameCol>=0?String(r[nameCol]||'').trim():'';
+      var no=noCol>=0?String(r[noCol]||'').trim():'';
+      var s=byName[nm]||byNo[no];
+      var v=nb(r[scoreCol],null);
+      if(s&&v!=null)put(s,v);
+      else if(nm||no)bad.push(nm||no);
+    });
+  }else if(data.every(function(r){return r.filter(function(x){return String(x).trim()!==''}).length===1})){
+    data.forEach(function(r,i){
+      var s=ss[i];if(!s)return;
+      var cell=r.filter(function(x){return String(x).trim()!==''})[0];
+      var v=nb(cell,null);if(v==null)return;
+      put(s,v);
+    });
+  }else{
+    data.forEach(function(r){
+      var nm=null,v=null;
+      r.forEach(function(cell){
+        var t=String(cell).trim();
+        if(/^-?\d+(\.\d+)?$/.test(t)){if(v==null)v=parseFloat(t)}
+        else if(t)nm=t;
+      });
+      if(nm&&byName[nm]&&v!=null)put(byName[nm],v);
+      else if(nm)bad.push(nm);
+    });
+  }
+  save();closeModal();render();
+  toast('导入 '+okn+' 个分数'+(bad.length?'；没对上：'+bad.slice(0,5).join('、'):''),bad.length?'warn':'ok');
 }
 
 /* ========================= 上课模式（投屏用） ========================= */
