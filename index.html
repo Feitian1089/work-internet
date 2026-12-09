@@ -439,6 +439,30 @@ tbody tr:hover .stick1{background:var(--panel2)}
 .flip{transform:rotate(180deg)}
 .stucard b{display:block;font-size:calc(var(--fs) - 1px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stucard s{display:block;text-decoration:none;color:var(--tx3);font-size:calc(var(--fs) - 5px)}
+/* 收交登记：每次作业单独一页，学生卡片一行 10 人 */
+.hwcard-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.hwstu{border:1px solid var(--line);border-radius:9px;padding:6px 4px;text-align:center;background:var(--panel2);min-width:0}
+.hwstu.st-n{border-color:var(--red);background:var(--red-bg)}
+.hwstu.st-s{border-color:var(--orange);background:var(--orange-bg)}
+.hwstu.st-x{border-color:var(--purple);background:var(--purple-bg)}
+.hwstu.st-g{border-color:var(--green);background:var(--green-bg)}
+.hwstu-name{font-size:calc(var(--fs) - 3px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;margin-bottom:4px;line-height:1.3}
+.hwstu-opts{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.hwopt{border:1px solid var(--line);background:var(--panel);color:var(--tx2);border-radius:5px;font-size:12px;line-height:1.2;padding:2px 0;min-height:28px;cursor:pointer}
+.hwstu.batch{cursor:pointer;border-style:dashed}
+.hwstu.batch .hwstu-name{cursor:pointer}
+.hwstu.batch.sel{outline:2px solid var(--pri);outline-offset:-2px;background:var(--pri-bg)}
+.hwbatchbar{border:1px solid var(--pri);background:var(--pri-bg);border-radius:9px;padding:6px 10px;margin-bottom:8px}
+.hwopt:hover{border-color:var(--pri)}
+.hwopt.on{color:#fff;font-weight:700;border-color:transparent}
+.hwopt.on.n{background:var(--red)}
+.hwopt.on.s{background:var(--orange)}
+.hwopt.on.x{background:var(--purple)}
+.hwopt.on.g{background:var(--green)}
+@media(max-width:1200px){.hwcard-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:980px){.hwcard-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:720px){.hwcard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hwopt{min-height:38px}}
+@media(max-width:480px){.hwcard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hwopt{min-height:44px}}
 .pop{position:absolute;left:0;right:0;top:6px;text-align:center;font-weight:800;color:var(--green);pointer-events:none;animation:pop 1s ease forwards;font-size:20px}
 .pop.minus{color:var(--red)}
 @keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.7)}25%{opacity:1;transform:translateY(-2px) scale(1.1)}100%{opacity:0;transform:translateY(-26px) scale(1)}}
@@ -531,6 +555,40 @@ tbody tr:hover .stick1{background:var(--panel2)}
   .cm .cmtop{padding:8px 10px}
   .cm .cmbody{padding:10px}
 }
+.cor-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.cor-tabs button{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--panel);color:var(--tx2);border-radius:9px;font-weight:700;cursor:pointer}
+.cor-tabs button.on{background:var(--pri);border-color:var(--pri);color:var(--pri-tx)}
+.cor-seatgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:900px){.cor-seatgrid{grid-template-columns:repeat(5,1fr)}}
+.cor-seat{aspect-ratio:1;min-height:44px;border-radius:50%;border:2px solid transparent;display:grid;place-items:center;font-weight:800;font-size:calc(var(--fs) - 1px);padding:0;cursor:pointer;background:var(--panel2);color:var(--tx2)}
+.cor-seat.green{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+.cor-seat.red{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.cor-seat.on{outline:3px solid var(--pri);outline-offset:2px}
+.cor-kiosk{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+@media(max-width:1000px){.cor-kiosk{grid-template-columns:1fr}}
+.cor-stu{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:9px}
+.cor-tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px;margin-top:-6px}
+.cor-stage{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);margin-bottom:10px}
+.cor-stage .cor-seatgrid{grid-template-columns:repeat(2,1fr)}
+.cor-stage .cor-seat{min-height:46px;border-radius:10px}
+.cor-chip{min-height:44px;padding:7px 13px}
+.cor-hwtags{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+@media(max-width:620px){.cor-hwtags{grid-template-columns:1fr}}
+.cor-hw{padding:10px 6px;border-radius:9px;border:1px solid transparent;text-align:center;font-weight:800;cursor:pointer;line-height:1.35}
+.cor-hw small{display:block;font-weight:600;font-size:calc(var(--fs) - 5px);opacity:.85}
+.cor-hw.pass{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+.cor-hw.fail{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.cor-bar{height:9px;border-radius:99px;background:var(--line2);overflow:hidden}
+.cor-bar i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.cor-bar i.low{background:var(--red)}
+.cor-unitgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:620px){.cor-unitgrid{grid-template-columns:repeat(4,1fr)}}
+.cor-unit{border:1px solid var(--line);border-radius:9px;padding:9px 5px;text-align:center;background:var(--panel)}
+.cor-unit.on{border-color:var(--pri);background:var(--pri-bg)}
+.cor-unit b{font-size:calc(var(--fs) - 2px);display:block}
+.cor-unit .cor-bar{margin:6px 0 4px}
+.cor-unit small{color:var(--tx3);font-size:calc(var(--fs) - 4px)}
+.cor-mode{background:var(--pri-bg);border:1px solid var(--pri);border-radius:10px;padding:12px;margin-bottom:12px;color:var(--pri);font-weight:800}
 </style>
 </head>
 <body>
@@ -757,7 +815,7 @@ function load(){
   try{localStorage.setItem(SNAP,JSON.stringify(DB))}catch(e){}
 }
 function migrate(){
-  var d={meta:{},classes:[],timetable:[],plans:[],cware:[],pbl:[],prog:[],holidays:[],swaps:[],att:{},attNote:{},leaves:[],hw:[],wrong:[],exams:[],comms:[],notices:[],comments:[],todos:[],notes:[],links:[],habits:[],fund:[],duty:{roles:[],ptr:0},archives:[],medals:[],rewards:[],redeems:[],rubrics:[],seats:[],reviews:[],trash:[],disciplines:[],talks:[],activities:[],customHols:[]};
+  var d={meta:{},classes:[],timetable:[],plans:[],cware:[],pbl:[],prog:[],holidays:[],swaps:[],att:{},attNote:{},leaves:[],hw:[],wrong:[],correction:{units:[],types:[],records:{},history:[],mode:'teacher',pin:'1234'},exams:[],comms:[],notices:[],comments:[],todos:[],notes:[],links:[],habits:[],fund:[],duty:{roles:[],ptr:0},archives:[],medals:[],rewards:[],redeems:[],rubrics:[],seats:[],reviews:[],trash:[],disciplines:[],talks:[],activities:[],customHols:[]};
   for(var k in d)if(DB[k]===undefined)DB[k]=d[k];
   var m={name:'',school:'',subject:'数学',start:mondayOf(today()),weeks:20,theme:'light',fs:'',anon:false,
     periods:defPeriods(),tags:defTags(),cards:defCards(),hide:[],pin:'',lockOn:false,ai:{key:'',url:'',model:''},creditGoal:72,hwLimit:60,pass:0.6,good:0.85,updated:Date.now(),v:1,
@@ -950,6 +1008,7 @@ var PAGES=[
  {k:'tt',t:'我的课表',i:'grid'},
  {k:'prep',t:'备课',i:'book',cat:'teach'},
  {k:'hw',t:'作业管理',i:'file',cat:'teach'},
+ {k:'correction',t:'作业订正',i:'check',cat:'teach'},
  {k:'score',t:'成绩分析',i:'chart',cat:'teach'},
  {k:'cls',t:'学生管理',i:'users',cat:'homeroom'},
  {k:'att',t:'考勤',i:'check'},
@@ -2715,12 +2774,14 @@ function copyFull(){
 }
 
 /* ========================= 作业 ========================= */
-var HWS={n:{t:'未交',c:'red'},s:{t:'已交',c:'orange'},g:{t:'已批',c:'green'}};
-var HWSEQ=['n','s','g'];
+/* 四态：未交 n / 已交 s / 订正 x / 全对 g（g 沿用"已批"存储，显示成"全对"） */
+var HWS={n:{t:'未交',c:'red'},s:{t:'已交',c:'orange'},x:{t:'订正',c:'purple'},g:{t:'全对',c:'green'}};
+var HWSEQ=['n','s','x','g'];
+var HWSKEYS=['n','s','x','g'];
 function hwCount(a){
-  var c=classById(a.classId);if(!c)return {n:0,s:0,g:0,tot:0};
-  var o={n:0,s:0,g:0,tot:0};
-  studs(c).forEach(function(s){o[hwStat(a,s.id).s]++;o.tot++});
+  var c=classById(a.classId);if(!c)return {n:0,s:0,x:0,g:0,tot:0};
+  var o={n:0,s:0,x:0,g:0,tot:0};
+  studs(c).forEach(function(s){var k=hwStat(a,s.id).s;o[HWS[k]?k:'n']++;o.tot++});
   return o;
 }
 function hwById(id){return DB.hw.filter(function(x){return x.id===id})[0]||null}
@@ -2740,10 +2801,28 @@ RENDER.hw=function(){
 var HW_CATS=['课堂作业','听写','家庭作业','练习','测试','其他'];
 var HW_CAT_COLORS={'课堂作业':'blue','听写':'purple','家庭作业':'green','练习':'orange','测试':'red','其他':'gray'};
 function hwList(){
-  var c=curClass(),list=hwOf(c.id);
+  var c=curClass(),t0=today(),mon=mondayOf(t0),sun=addD(mon,6);
+  /* 从旧日期到新日期排列：上交日期为主、布置日期为辅，升序 */
+  var list=sortBy(hwOf(c.id),function(x){return x.due||x.assign||''},false);
   var cat=UI.sel.hwCat||'';
-  var cats=HW_CATS.filter(function(ct){return list.some(function(a){return a.cat===ct})});
-  var filtered=cat?list.filter(function(a){return a.cat===cat}):list;
+  var day=UI.sel.hwDay||''; /* ''=全部 today=今天 week=本周 */
+  function inDay(a){
+    var d=a.assign||a.due||'';
+    if(day==='today')return a.assign===t0||a.due===t0;
+    if(day==='week')return !!d&&d>=mon&&d<=sun;
+    return true;
+  }
+  var dayList=list.filter(inDay);
+  var cats=HW_CATS.filter(function(ct){return dayList.some(function(a){return a.cat===ct})});
+  var filtered=cat?dayList.filter(function(a){return a.cat===cat}):dayList;
+  var todayN=list.filter(function(a){return a.assign===t0||a.due===t0}).length;
+  var weekN=list.filter(function(a){var d=a.assign||a.due||'';return !!d&&d>=mon&&d<=sun}).length;
+  var dayFilter='<div class="row" style="margin-bottom:10px;flex-wrap:wrap">'+
+    '<button class="btn sm'+(!day?' on':'')+'" onclick="UI.sel.hwDay=\'\';render()">全部('+list.length+')</button>'+
+    '<button class="btn sm'+(day==='today'?' on':'')+'" onclick="UI.sel.hwDay=\'today\';render()">'+icon('calendar',12)+' 今天('+todayN+')</button>'+
+    '<button class="btn sm'+(day==='week'?' on':'')+'" onclick="UI.sel.hwDay=\'week\';render()">本周('+weekN+')</button>'+
+    '<span class="mini" style="line-height:30px;margin-left:6px">按日期从旧到新 · '+fmtD(t0)+'</span>'+
+    '</div>';
   var catFilter=cats.length?'<div class="row" style="margin-bottom:10px;flex-wrap:wrap">'+
     '<button class="btn sm'+(cat===''?' on':'')+'" onclick="UI.sel.hwCat=\'\';render()">全部</button>'+
     cats.map(function(ct){return '<button class="btn sm'+(cat===ct?' on':'')+'" onclick="UI.sel.hwCat=\''+ct+'\';render()">'+ct+'</button>'}).join('')+
@@ -2751,10 +2830,11 @@ function hwList(){
   return '<div class="card"><h3>'+icon('book',18)+'作业清单 · '+h(c.name)+'<span class="grow"></span>'+
     '<button class="btn pri sm" onclick="editHW()">'+icon('plus',15)+'布置作业</button>'+
     '<button class="btn sm" onclick="printHWList()">'+icon('print',15)+'打印</button></h3>'+
+    dayFilter+
     catFilter+
-    (filtered.length?'':'<div class="empty">'+(cat?'该分类下没有作业':'还没布置作业，点右上角「布置作业」')+'</div>')+
+    (filtered.length?'':'<div class="empty">'+(day==='today'?'今天没有作业（点「全部」看所有）':day==='week'?'本周没有作业（点「全部」看所有）':cat?'该分类下没有作业':'还没布置作业，点右上角「布置作业」')+'</div>')+
     filtered.map(function(a){
-      var o=hwCount(a),done=o.s+o.g,late=a.due<today()&&o.n>0;
+      var o=hwCount(a),done=o.s+o.x+o.g,late=a.due<today()&&o.n>0;
       var cc=HW_CAT_COLORS[a.cat]||'gray';
       return '<div class="card" style="box-shadow:none;margin-bottom:10px">'+
         '<div class="row"><b style="font-size:calc(var(--fs) + 1px)">'+h(a.title)+'</b>'+
@@ -2762,11 +2842,11 @@ function hwList(){
           (a.sign?'<span class="tag purple">需家长签字</span>':'')+
           (late?'<span class="tag red">已过期还有 '+o.n+' 人没交</span>':'')+
           (o.s?'<span class="tag orange">'+o.s+' 份待批</span>':'')+
-          (o.g===o.tot&&o.tot?'<span class="tag green">全部批完</span>':'')+
+          (o.g+o.x===o.tot&&o.tot?'<span class="tag green">全部处理完</span>':'')+
           '<span class="grow"></span><span class="mini">布置 '+fmtD(a.assign)+' · 交 '+fmtDW(a.due)+' · 约 '+nb(a.min)+' 分钟</span></div>'+
         (a.content?'<div class="sub" style="margin:4px 0 8px;white-space:pre-wrap">'+h(a.content)+'</div>':'')+
         '<div class="row tight" style="margin-bottom:6px"><div class="bar grow"><i style="width:'+pct(done,o.tot)+'%;background:'+(o.n?'var(--orange)':'var(--green)')+'"></i></div>'+
-          '<span class="mini">已交 '+done+' · 迟交 '+o.s+' · 未交 '+o.n+(o.n?'（'+unsubList(a).map(function(s){return sname(s)}).join('、')+'）':'')+'</span></div>'+
+          '<span class="mini">已处理 '+done+' · 待处理 '+o.s+' · 订正 '+o.x+' · 全对 '+o.g+' · 未交 '+o.n+(o.n?'（'+unsubList(a).map(function(s){return sname(s)}).join('、')+'）':'')+'</span></div>'+
         '<div class="row">'+
           '<button class="btn sm pri" onclick="setTab(\'hw\',\'grid\');UI.sel.hwId=\''+a.id+'\'">'+icon('check',15)+'收交登记</button>'+
           '<button class="btn sm" onclick="gradeHW(\''+a.id+'\')">'+icon('edit',15)+'批改打等级</button>'+
@@ -2821,62 +2901,136 @@ function printHWList(){
   printHTML(c.name+' 作业台账',tableHTML(['布置日','名称','内容','上交日','时长','已交','未交'],rows));
 }
 
-/* ---------- 收交矩阵（优化版：横向滚动+紧凑列+状态筛选） ---------- */
+/* ---------- 收交登记：每次作业单独一页，学生卡片横排（一行10人） ---------- */
 function hwGrid(){
-  var c=curClass(),all=hwOf(c.id),list=all.slice(0,10),ss=studs(c);
-  if(!list.length)return '<div class="card"><div class="empty">还没布置作业</div></div>';
-  var fSt=UI.sel.hwGridSt||''; /* ''=全部 n=未交 s=已交 g=已批 */
-  var head='<tr><th class="stick1" style="width:78px">姓名</th>'+list.map(function(a,i){
-    var o=hwCount(a);
-    return '<th class="gridcell hw-th" title="'+h(a.title)+'">'+
-      '<div class="hw-th-title">'+h(a.title)+'</div>'+
-      '<div class="hw-th-meta">'+fmtD(a.due)+' · 未交'+o.n+'</div>'+
-      '<button class="btn sm" style="padding:1px 5px;font-size:10px;margin-top:2px" onclick="hwSetAll(\''+a.id+'\',\'s\')">全交</button></th>'}).join('')+
-    '<th class="num" style="width:48px">未交</th></tr>';
-  /* 按筛选条件过滤学生：只显示在任意一列作业中符合所选状态的学生 */
-  var filtSS=ss;
-  if(fSt){
-    filtSS=ss.filter(function(s){
-      return list.some(function(a){return hwStat(a,s.id).s===fSt});
-    });
-  }
-  var body=filtSS.map(function(s){
-    var n=0;
-    var tds=list.map(function(a){
-      var st=hwStat(a,s.id);if(st.s==='n')n++;
-      var col=st.s==='n'?'var(--red)':st.s==='s'?'var(--orange)':'var(--green)';
-      var mk=st.s==='n'?'未交':st.s==='s'?'已交':('已批'+(st.g?' '+st.g:''));
-      return '<td class="gridcell hw-cell" style="cursor:pointer;color:'+col+'" onclick="hwCycle(\''+a.id+'\',\''+s.id+'\')" title="'+h(a.title)+'：点一下切换">'+mk+'</td>';
-    }).join('');
-    return '<tr><td class="stick1"><b class="linkish" onclick="openStu(\''+s.id+'\')">'+(s.no?'<span class="mini" style="margin-right:4px">'+s.no+'</span>':'')+h(sname(s))+'</b></td>'+tds+
-      '<td class="num"'+(n?' style="color:var(--red);font-weight:700"':'')+'>'+(n||'')+'</td></tr>';
-  }).join('');
-  /* 筛选按钮行：全部 / 未交(红) / 已交(橙) / 已批(绿)，括号内为人数 */
-  var nCnt=ss.filter(function(s){return list.some(function(a){return hwStat(a,s.id).s==='n'})}).length;
-  var sCnt=ss.filter(function(s){return list.some(function(a){return hwStat(a,s.id).s==='s'})}).length;
-  var gCnt=ss.filter(function(s){return list.some(function(a){return hwStat(a,s.id).s==='g'})}).length;
-  var fBtns='<div class="row tight" style="margin-bottom:8px;flex-wrap:wrap">'+
-    '<span class="mini" style="line-height:30px;margin-right:6px">筛选：</span>'+
-    '<button class="btn sm'+(!fSt?' on':'')+'" onclick="UI.sel.hwGridSt=\'\';render()">全部('+ss.length+')</button>'+
-    '<button class="btn sm'+(fSt==='n'?' danger':'')+'" onclick="UI.sel.hwGridSt=\'n\';render()">'+icon('x',12)+' 未交('+nCnt+')</button>'+
-    '<button class="btn sm'+(fSt==='s'?' on':'')+'" onclick="UI.sel.hwGridSt=\'s\';render()">'+icon('check',12)+' 已交('+sCnt+')</button>'+
-    '<button class="btn sm'+(fSt==='g'?' on':'')+'" onclick="UI.sel.hwGridSt=\'g\';render()">'+icon('award',12)+' 已批('+gCnt+')</button>'+
-    '</div>';
+  var c=curClass(),all=hwOf(c.id),ss=studs(c);
+  if(!all.length)return '<div class="card"><div class="empty">还没布置作业</div></div>';
+  var a=hwById(UI.sel.hwId);
+  if(!a||a.classId!==c.id)a=all[0];
+  var fSt=UI.sel.hwGridSt||''; /* ''=全部 n=未交 s=已交 x=订正 g=全对 */
+  var idx=all.map(function(x){return x.id}).indexOf(a.id);
+  var show=fSt?ss.filter(function(s){return hwStat(a,s.id).s===fSt}):ss;
+  var head='<div class="row tight" style="flex-wrap:wrap;margin-bottom:8px">'+
+    '<select onchange="UI.sel.hwId=this.value;render()" style="max-width:250px;font-weight:600">'+
+      all.map(function(x){return '<option value="'+x.id+'"'+(x.id===a.id?' selected':'')+'>'+h(x.title)+'（'+fmtD(x.due)+'）</option>'}).join('')+
+    '</select>'+
+    '<button class="btn sm" onclick="hwSwitch(\''+a.id+'\',-1)" title="上一项作业">◀</button>'+
+    '<button class="btn sm" onclick="hwSwitch(\''+a.id+'\',1)" title="下一项作业">▶</button>'+
+    '<span class="mini">'+(idx+1)+' / '+all.length+' · 布置 '+fmtD(a.assign)+' · 交 '+fmtDW(a.due)+'</span>'+
+    '<span class="grow"></span>'+
+    '<button class="btn sm" onclick="hwBatchToggle()">'+icon('check',14)+(UI.tmp.hwBatch?'退出批量':'批量模式')+'</button>'+
+    '<button class="btn sm" onclick="exportHWGrid()">'+icon('down',14)+'导出 CSV</button>'+
+    '<button class="btn sm" onclick="printHWGrid()">'+icon('print',14)+'打印</button></div>';
   return '<div class="card"><h3>'+icon('grid',18)+'收交登记 · '+h(c.name)+'<span class="grow"></span>'+
-    '<button class="btn sm" onclick="exportHWGrid()">'+icon('down',15)+'导出 Excel(CSV)</button>'+
-    '<button class="btn sm" onclick="printHWGrid()">'+icon('print',15)+'打印</button></h3>'+
-    '<div class="alert blue">'+icon('hand',18)+'<div class="grow">收作业时点表头的<b>「全交」</b>先全部记成已交，再把没交的那几个点回「未交」——两三下就完事。<br>格子点一下循环：未交 → 已交 → 已批。改完自动存。</div></div>'+
-    fBtns+
-    '<div class="hw-scroll-wrap"><div class="tbwrap" style="max-height:64vh"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div></div>'+
-    (filtSS.length!==ss.length?'<div class="mini" style="color:var(--orange);margin-top:4px">当前筛选：'+(fSt==='n'?'未交':fSt==='s'?'已交':'已批')+'，共 '+filtSS.length+' 人（全班 '+ss.length+' 人）</div>':'')+
-    '<div class="row" style="margin-top:8px">'+list.map(function(a){var o=hwCount(a);
-      return '<button class="btn sm'+(o.n?' danger':'')+'" onclick="copyUnsub(\''+a.id+'\')">'+icon('copy',14)+'复制「'+h(a.title.length>6?a.title.slice(0,6)+'…':a.title)+'」未交('+o.n+')</button>'}).join('')+'</div>'+
+      '<span class="mini">每次作业单独一页</span></h3>'+
+    head+
+    '<div class="alert blue">'+icon('hand',18)+'<div class="grow">这是<b>'+h(a.title)+'</b>。每个学生名字下面四个按钮，<b>点哪个就记哪个</b>，不用按顺序循环。改完自动存。<br>要一次改好几个人：点<b>「批量模式」</b>→ 点名字选中他们 → 点底部的「批量设为…」。想整班快速处理，用<b>「全部先记已交」</b>。</div></div>'+
+    '<div id="hwbar">'+hwBarHTML(a,fSt)+'</div>'+
+    (UI.tmp.hwBatch?'<div class="hwbatchbar" id="hwbatchbar">'+hwBatchBarHTML(a)+'</div>':'')+
+    (fSt?'<div class="mini" style="color:var(--orange);margin-bottom:6px">正在只看「'+HWS[fSt].t+'」，共 '+show.length+' 人。点了别的按钮后，这个学生会自动从列表里消失。</div>':'')+
+    '<div class="hwcard-grid">'+(show.length?show.map(function(s){return hwStuCard(a,s)}).join(''):'<div class="empty">这个状态下没有学生</div>')+'</div>'+
   '</div>';
+}
+/* 顶部筛选 + 统计条（局部刷新用） */
+function hwBarHTML(a,fSt){
+  var o=hwCount(a);
+  var bs=[['','全部',o.tot],['n','未交',o.n],['s','已交',o.s],['x','订正',o.x],['g','全对',o.g]].map(function(x){
+    var on=!fSt&&!x[0]?' on':(fSt===x[0]?(x[0]==='n'?' danger':' on'):'');
+    return '<button class="btn sm'+on+'" onclick="UI.sel.hwGridSt=\''+x[0]+'\';render()">'+x[1]+'('+x[2]+')</button>';
+  }).join('');
+  return '<div class="row tight" style="flex-wrap:wrap;margin-bottom:8px">'+
+    '<span class="mini" style="line-height:30px;margin-right:4px">筛选：</span>'+bs+
+    '<span class="grow"></span>'+
+    '<button class="btn sm" onclick="hwSetAll(\''+a.id+'\',\'s\')">全部先记已交</button>'+
+    '<button class="btn sm danger" onclick="copyUnsub(\''+a.id+'\')">复制未交名单</button></div>';
+}
+/* 单个学生卡片：姓名 + 四个选项（批量模式下点名字=选中） */
+function hwStuCard(a,s){
+  var st=hwStat(a,s.id),k=HWS[st.s]?st.s:'n';
+  var batch=!!UI.tmp.hwBatch;
+  var sel=(UI.tmp.hwSel||[]).indexOf(s.id)>=0;
+  return '<div class="hwstu st-'+k+(batch?' batch':'')+(sel?' sel':'')+'" id="hwstu_'+s.id+'">'+
+    '<div class="hwstu-name" onclick="'+(batch?"hwBatchPick('"+s.id+"')":"openStu('"+s.id+"')")+'" title="'+h(sname(s))+'">'+
+      (batch?'<span style="color:'+(sel?'var(--pri)':'var(--tx3)')+'">'+(sel?'\u2611':'\u2610')+'</span> ':'')+
+      (s.no?'<span class="mini" style="margin-right:2px">'+s.no+'</span>':'')+h(sname(s))+'</div>'+
+    (batch?'<div class="hwstu-opts" style="grid-template-columns:1fr"><span class="mini" style="color:var(--'+HWS[k].c+')">'+HWS[k].t+'</span></div>':
+      '<div class="hwstu-opts">'+HWSKEYS.map(function(kk){
+        return '<button class="hwopt'+(k===kk?' on '+kk:'')+'" onclick="hwSet(\''+a.id+'\',\''+s.id+'\',\''+kk+'\')">'+HWS[kk].t+'</button>';
+      }).join('')+'</div>')+'</div>';
+}
+/* ---------- 批量模式：勾选多人一次设状态 ---------- */
+function hwBatchToggle(){
+  UI.tmp.hwBatch=!UI.tmp.hwBatch;
+  UI.tmp.hwSel=[];
+  render();
+}
+function hwBatchPick(sid){
+  var sel=(UI.tmp.hwSel||[]).slice(),i=sel.indexOf(sid);
+  if(i>=0)sel.splice(i,1);else sel.push(sid);
+  UI.tmp.hwSel=sel;
+  var s=findStu(sid),a=hwById(UI.sel.hwId);
+  var host=$('#hwstu_'+sid);
+  if(host&&s&&a)host.outerHTML=hwStuCard(a,s);
+  var bar=$('#hwbatchbar');if(bar)bar.innerHTML=hwBatchBarHTML(a);
+}
+function hwBatchBarHTML(a){
+  var n=(UI.tmp.hwSel||[]).length;
+  return '<div class="row tight" style="flex-wrap:wrap;align-items:center">'+
+    '<span class="mini" style="font-weight:700;color:var(--pri)">已选 '+n+' 人 → 批量设为：</span>'+
+    HWSKEYS.map(function(k){
+      return '<button class="btn sm'+(k==='n'?' danger':'')+'" onclick="hwBatchSet(\''+a.id+'\',\''+k+'\')">'+HWS[k].t+'</button>';
+    }).join('')+
+    '<span class="grow"></span>'+
+    '<button class="btn sm" onclick="hwBatchAll()">全选当前页</button>'+
+    '<button class="btn sm" onclick="hwBatchClear()">清空选择</button></div>';
+}
+function hwBatchSet(hid,st){
+  var a=hwById(hid),sel=(UI.tmp.hwSel||[]).slice();
+  if(!a||!sel.length){toast('先点名字选人');return}
+  if(!a.st)a.st={};
+  pushUndo('作业批量：'+sel.length+'人→'+HWS[st].t);
+  sel.forEach(function(sid){
+    var old=a.st[sid]||{};
+    a.st[sid]={s:st,g:old.g||'',c:old.c||''};
+  });
+  save();
+  UI.tmp.hwSel=[];
+  render();
+  toast('已把 '+sel.length+' 人记成「'+HWS[st].t+'」','ok');
+}
+function hwBatchAll(){
+  var c=curClass(),a=hwById(UI.sel.hwId),f=UI.sel.hwGridSt||'';
+  if(!a)return;
+  var ss=studs(c);
+  if(f)ss=ss.filter(function(s){return hwStat(a,s.id).s===f});
+  UI.tmp.hwSel=ss.map(function(s){return s.id});
+  render();
+}
+function hwBatchClear(){UI.tmp.hwSel=[];render()}
+/* 直接设成某个状态（不循环，点哪记哪） */
+function hwSet(hid,sid,st){
+  var a=hwById(hid);if(!a||!HWS[st])return;
+  if(!a.st)a.st={};
+  var old=a.st[sid]||{};
+  a.st[sid]={s:st,g:old.g||'',c:old.c||''};
+  save();
+  var host=$('#hwstu_'+sid),s=findStu(sid),f=UI.sel.hwGridSt||'';
+  if(f&&f!==st){if(host)host.remove()}
+  else if(host&&s)host.outerHTML=hwStuCard(a,s);
+  var bar=$('#hwbar');if(bar)bar.innerHTML=hwBarHTML(a,f);
+}
+/* 上一次 / 下一次作业 */
+function hwSwitch(hid,dir){
+  var c=curClass(),all=hwOf(c.id);
+  var i=all.map(function(x){return x.id}).indexOf(hid);
+  if(i<0)i=0;
+  UI.sel.hwId=all[(i+dir+all.length)%all.length].id;
+  UI.tmp.hwSel=[];render();
 }
 function hwCycle(hid,sid){
   var a=hwById(hid);if(!a)return;
   if(!a.st)a.st={};
-  var cur=hwStat(a,sid).s,nx=HWSEQ[(HWSEQ.indexOf(cur)+1)%3];
+  var cur=hwStat(a,sid).s,nx=HWSEQ[(HWSEQ.indexOf(cur)+1)%HWSEQ.length];
   var old=a.st[sid]||{};
   a.st[sid]={s:nx,g:old.g||'',c:old.c||''};
   save();render();
@@ -2893,7 +3047,7 @@ function hwGridRows(){
   var rows=[['姓名'].concat(list.map(function(a){return a.title})).concat(['未交次数'])];
   studs(c).forEach(function(s){
     var n=0;
-    var r=[(s.no?s.no+' ':'')+sname(s)].concat(list.map(function(a){var st=hwStat(a,s.id);if(st.s==='n')n++;return st.s==='n'?'未交':st.s==='s'?'已交':('已批'+(st.g?' '+st.g:''))}));
+    var r=[(s.no?s.no+' ':'')+sname(s)].concat(list.map(function(a){var st=hwStat(a,s.id);if(st.s==='n')n++;return st.s==='n'?'未交':st.s==='s'?'已交':st.s==='x'?'订正':('全对'+(st.g?' '+st.g:''))}));
     rows.push(r.concat([n]));
   });
   return {rows:rows,c:c};
@@ -3059,7 +3213,7 @@ function hwChart(){
     '<div class="grid g4 keep2" style="margin-bottom:10px">'+
       attKpi('本周作业总时长',wk+' 分',wk>lim*5?'var(--red)':'var(--green)')+
       attKpi('本周布置次数',list.filter(function(a){return a.assign>=addD(today(),-6)}).length,'')+
-      attKpi('待批份数',sum(list.map(function(a){return hwCount(a).s})),'var(--orange)')+
+      attKpi('待处理份数',sum(list.map(function(a){return hwCount(a).s})),'var(--orange)')+
       attKpi('累计未交人次',sum(list.map(function(a){return hwCount(a).n})),'var(--red)')+
     '</div>'+
     '<div class="vbars">'+per.map(function(x){
@@ -6989,6 +7143,244 @@ async function syncTestConn() {
     toast('连接正常 ✓ 仓库、令牌、分支、文件都通。可点「立即拉取」', 'ok');
   } catch (e) { toast('测试失败：' + (e && e.message ? e.message : e), 'err'); }
 }
+
+/* ==================== 作业订正模块 ==================== */
+var COR={tab:'kiosk',unit:'U1',cls:'',search:'',filterCls:'all',filterUnit:'current',filterHw:'all',histCls:'all',histSearch:'',selfStudent:'',selfSearch:'',batchHw:'',batchStatus:'pass',statScope:'all'};
+var COR_UNITS=['U1','U2','U3','U4','U5','U6','U7','U8','U9','U10'];
+var COR_DEF_TYPES=['1号本','2号本','校本卷','课文默写','补充抄写'];
+var COR_EMOJI=['🐱','🐶','🐰','🐻','🦊','🐼','🐯','🦁','🐨','🐸','🐹','🐷','🐮','🐔','🐧','🦄'];
+function corDB(){
+  if(!DB.correction)DB.correction={units:[],types:[],records:{},history:[],mode:'teacher',pin:'1234'};
+  var d=DB.correction;
+  d.types=(d.types&&d.types.length)?d.types:COR_DEF_TYPES.slice();
+  d.records=d.records||{};d.history=d.history||[];d.mode=d.mode||'teacher';d.pin=d.pin||'1234';
+  return d;
+}
+function corEnabled(u,t){var n=parseInt(u.slice(1),10);
+  if(t==='补充抄写'||t==='校本卷')return n===3||n===5||n===8;
+  if(t==='临时作业')return n===5||n===6;return true}
+function corStudents(){var c=DB.classes.filter(function(x){return x.id===COR.cls})[0]||curClass();if(c)COR.cls=c.id;return c?c.students:[]}
+function corAssign(cid,unit){var out=[],c=DB.classes.filter(function(x){return x.id===cid})[0];if(!c)return out;
+  corDB().types.forEach(function(t){if(corEnabled(unit,t))out.push({id:cid+'|'+unit+'|'+t,classId:cid,unit:unit,type:t})});return out}
+function corRec(a,sid){var r=corDB().records[a.id+'|'+sid];return r?r.status:'fail'}
+function corSet(a,sid,st,silent){if(!a)return;var d=corDB(),stus=corStudents(),st0=stus.filter(function(x){return x.id===sid})[0];if(!st0)return;
+  var k=a.id+'|'+sid,old=d.records[k]?d.records[k].status:null;
+  if(old===st){if(!silent)toast('状态未变化');return}
+  if(st==='pass')d.records[k]={status:'pass',ts:Date.now()};else delete d.records[k];
+  d.history.unshift({id:uid(),ts:Date.now(),classId:a.classId,unit:a.unit,type:a.type,sid:sid,name:st0.name,no:st0.no,from:old,to:st});
+  if(d.history.length>3000)d.history.length=3000;
+  save();if(!silent)toast(st0.name+' · '+a.type+' → '+(st==='pass'?'已通过':'未通过'),'ok')}
+function corFindStu(id){for(var i=0;i<DB.classes.length;i++){var c=DB.classes[i],s=c.students.filter(function(x){return x.id===id})[0];if(s)return{c:c,s:s}}return null}
+function corRows(){var d=corDB(),rows=[];
+  DB.classes.forEach(function(c){
+    if(COR.filterCls!=='all'&&COR.filterCls!==c.id)return;
+    (COR.filterUnit==='current'?[COR.unit]:COR_UNITS).forEach(function(u){
+      corAssign(c.id,u).forEach(function(a){
+        if(COR.filterHw!=='all'&&COR.filterHw!==a.type)return;
+        c.students.forEach(function(st){if(corRec(a,st.id)!=='pass')rows.push({classId:c.id,className:c.name,no:st.no,name:st.name,unit:u,type:a.type})})
+      })
+    })
+  });return rows}
+function corFail(c,st){var n=0;(COR.filterUnit==='current'?[COR.unit]:COR_UNITS).forEach(function(u){
+  corAssign(c.id,u).forEach(function(a){if(COR.filterHw!=='all'&&COR.filterHw!==a.type)return;if(corRec(a,st.id)!=='pass')n++})});return n}
+
+RENDER.correction=function(){
+  var d=corDB();
+  if(d.mode==='student')return corStudentPage();
+  var tabs=[{k:'kiosk',t:'未通过清单'},{k:'register',t:'登记'},{k:'stat',t:'完成情况'},{k:'hist',t:'历史记录'},{k:'setup',t:'设置'}];
+  var k=COR.tab;
+  return '<div class="cor-tabs">'+tabs.map(function(x){return '<button class="'+(k===x.k?'on':'')+'" onclick="COR.tab=\''+x.k+'\';render()">'+x.t+'</button>'}).join('')+'</div>'+
+    ({kiosk:corKiosk,register:corRegister,stat:corStat,hist:corHist,setup:corSetup}[k]||corKiosk)();
+};
+
+/* 大屏未通过清单 */
+function corKiosk(){
+  var rows=corRows(),sel=COR.selStu?corFindStu(COR.selStu):null;
+  if(sel)rows=rows.filter(function(r){return r.classId===sel.c.id&&r.no===sel.s.no&&r.name===sel.s.name});
+  var cnt={};rows.forEach(function(r){cnt[r.classId+'|'+r.no+'|'+r.name]=1});
+  var groups={};rows.forEach(function(r){(groups[r.className]=groups[r.className]||[]).push(r)});
+  var scope=COR.filterCls==='all'?DB.classes:DB.classes.filter(function(c){return c.id===COR.filterCls});
+  var done=0,total=0,seatHTML=scope.map(function(c){
+    var dn=c.students.filter(function(st){return corFail(c,st)===0}).length;done+=dn;total+=c.students.length;
+    return '<div style="margin-bottom:14px"><div class="row" style="justify-content:space-between;margin-bottom:7px"><b>'+h(c.name)+'</b><span class="mini">'+dn+'/'+c.students.length+'</span></div><div class="cor-seatgrid">'+c.students.map(function(st){
+      var f=corFail(c,st);return '<button class="cor-seat '+(f?'red':'green')+(COR.selStu===st.id?' on':'')+'" title="'+h(st.name)+' '+h(st.no)+'号" onclick="COR.selStu=(COR.selStu===\''+st.id+'\'?\'\':\''+st.id+'\');render()">'+h(st.no)+'</button>'
+    }).join('')+'</div></div>'
+  }).join('');
+  var types=corDB().types.map(function(t){return '<option value="'+h(t)+'"'+(COR.filterHw===t?' selected':'')+'>'+h(t)+'</option>'}).join('');
+  var left='<div class="card"><h3>'+icon('check',17)+'学号完成度<span class="grow"></span><span class="tag green">'+done+'/'+total+'</span></h3>'+
+    '<div class="mini" style="margin-bottom:12px">绿色=全部通过，红色=有未通过。点圆球只看该同学。</div>'+seatHTML+
+    (COR.selStu?'<button class="btn sm" onclick="COR.selStu=\'\';render()">清除筛选</button>':'')+'</div>';
+  var list=Object.keys(groups).length?Object.keys(groups).map(function(cn){
+    var byStu={};groups[cn].forEach(function(r){var kk=r.no+'|'+r.name;(byStu[kk]=byStu[kk]||[]).push(r.unit+' '+r.type)});
+    return '<div style="font-weight:800;color:var(--pri);margin:12px 0 6px">'+h(cn)+' · '+groups[cn].length+' 项</div>'+Object.keys(byStu).map(function(kk){
+      var p=kk.split('|'),items=byStu[kk],ei=((parseInt(p[0],10)||1)-1)%COR_EMOJI.length;
+      return '<div class="cor-stu"><div class="avat">'+COR_EMOJI[ei]+'</div><div class="grow"><b>'+h(p[1])+'</b> <span class="mini">'+h(p[0])+'号</span></div><span class="tag red">'+items.length+' 项</span></div>'+
+        '<div class="cor-tags">'+items.map(function(t){return '<span class="tag red">'+h(t)+'</span>'}).join('')+'</div>'
+    }).join('')
+  }).join(''):'<div class="empty">🎉 当前筛选下没有未通过作业</div>';
+  var right='<div class="card"><h3>'+icon('list',17)+'未通过作业清单<span class="grow"></span><span class="tag">'+Object.keys(cnt).length+' 人 · '+rows.length+' 项</span></h3>'+
+    '<div class="row" style="margin-bottom:10px"><button class="btn sm'+(COR.filterCls==='all'?' on':'')+'" onclick="COR.filterCls=\'all\';COR.selStu=\'\';render()">全部班级</button>'+DB.classes.map(function(c){return '<button class="btn sm'+(COR.filterCls===c.id?' on':'')+'" onclick="COR.filterCls=\''+c.id+'\';COR.selStu=\'\';render()">'+h(c.name)+'</button>'}).join('')+'</div>'+
+    '<div class="row"><div class="grow"><div class="field">单元</div><select onchange="COR.filterUnit=this.value;render()"><option value="current"'+(COR.filterUnit==='current'?' selected':'')+'>当前单元</option><option value="all"'+(COR.filterUnit==='all'?' selected':'')+'>全部单元</option></select></div>'+
+    '<div class="grow"><div class="field">作业</div><select onchange="COR.filterHw=this.value;render()"><option value="all">全部作业</option>'+types+'</select></div>'+
+    '<button class="btn sm" onclick="COR.filterUnit=(COR.filterUnit===\'current\'?\'all\':\'current\');render()">'+(COR.filterUnit==='current'?'全部显示':'仅当前单元')+'</button></div>'+
+    '<div class="row" style="margin-top:10px"><button class="btn pri sm" onclick="corExportCSV()">'+icon('down',15)+' 导出 CSV</button><button class="btn sm" onclick="corCopyList()">复制文字清单</button></div>'+
+    '<div class="mini" style="margin-top:10px">清洗浏览器数据前请先到「设置 → 数据与备份」导出工作台备份。</div></div>'+
+    '<div class="card">'+list+'</div>';
+  return '<div class="cor-kiosk">'+left+'<div>'+right+'</div></div>';
+};
+
+/* 登记 */
+function corRegister(){
+  var c=DB.classes.filter(function(x){return x.id===COR.cls})[0]||curClass();if(!c)return '<div class="empty">请先在「学生管理」里建班级</div>';
+  var stus=c.students.filter(function(st){return !COR.search||st.name.indexOf(COR.search)>=0||String(st.no).indexOf(COR.search)>=0});
+  var as=corAssign(c.id,COR.unit),pass=0,fail=0;
+  c.students.forEach(function(st){as.forEach(function(a){if(corRec(a,st.id)==='pass')pass++;else fail++})});
+  if(!as.some(function(a){return a.type===COR.batchHw}))COR.batchHw=as.length?as[0].type:'';
+  var cards=stus.length?'<div class="grid g2">'+stus.map(function(st){
+    var f=as.filter(function(a){return corRec(a,st.id)!=='pass'}).length;
+    return '<div class="card" style="margin:0"><div class="row" style="justify-content:space-between;margin-bottom:9px"><b>'+h(st.name)+' <span class="mini">'+h(st.no)+'号</span></b>'+(f?'<span class="tag red">'+f+' 项未过</span>':'<span class="tag green">全部通过</span>')+'</div>'+
+      '<div class="cor-hwtags">'+as.map(function(a){var p=corRec(a,st.id)==='pass';return '<button class="cor-hw '+(p?'pass':'fail')+'" onclick="corSet(corAssign(\''+c.id+'\',\''+COR.unit+'\').filter(function(x){return x.type===\''+a.type+'\'})[0],\''+st.id+'\',\''+(p?'fail':'pass')+'\');render()">'+(p?'已通过':'未通过')+'<small>'+h(a.type)+'</small></button>'}).join('')+'</div></div>'
+  }).join('')+'</div>':'<div class="empty">没有匹配的学生</div>';
+  return '<div class="card"><h3>'+icon('edit',17)+'登记 · '+h(c.name)+'</h3>'+
+    '<div class="row"><select onchange="COR.cls=this.value;render()">'+DB.classes.map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>'+h(x.name)+'</option>'}).join('')+'</select>'+
+    '<select onchange="COR.unit=this.value;render()">'+COR_UNITS.map(function(u){return '<option'+(u===COR.unit?' selected':'')+'>'+u+'</option>'}).join('')+'</select>'+
+    '<input type="text" placeholder="查找姓名/学号" value="'+h(COR.search)+'" oninput="COR.search=this.value;var p=this.selectionStart;render();var e=document.querySelector(\'[placeholder="查找姓名/学号"]\');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}"></div>'+
+    '<div class="grid g3" style="margin-top:12px"><div class="statcard red"><b>'+fail+'</b><span>未通过</span></div><div class="statcard green"><b>'+pass+'</b><span>已通过 / '+(pass+fail)+'</span></div></div></div>'+
+    '<div class="card"><h3>批量操作</h3><div class="row"><select onchange="COR.batchHw=this.value">'+as.map(function(a){return '<option'+(a.type===COR.batchHw?' selected':'')+'>'+h(a.type)+'</option>'}).join('')+'</select>'+
+    '<select onchange="COR.batchStatus=this.value"><option value="pass"'+(COR.batchStatus==='pass'?' selected':'')+'>标为已通过</option><option value="fail"'+(COR.batchStatus==='fail'?' selected':'')+'>标为未通过</option></select>'+
+    '<button class="btn pri sm" onclick="corBatch()">应用到全班</button><button class="btn sm" onclick="corClearUnit()">清空本单元</button>'+
+    '<button class="btn sm" onclick="corOwe()">欠作业总览</button><button class="btn sm" onclick="corQuick()">快速登记</button></div></div>'+
+    cards;
+};
+
+/* 完成情况 */
+function corStat(){
+  var scope=COR.statScope==='current'?COR.unit:'all',total=0,pass=0,byType={},byUnit={},byStu={};
+  DB.classes.forEach(function(c){
+    var units=(scope==='all'?COR_UNITS:[scope]);
+    units.forEach(function(u){
+      corAssign(c.id,u).forEach(function(a){
+        byType[a.type]=byType[a.type]||{p:0,t:0};
+        byUnit[u]=byUnit[u]||{p:0,t:0};
+        c.students.forEach(function(st){
+          total++;
+          var p=corRec(a,st.id)==='pass';
+          if(p)pass++;
+          byType[a.type].t++;
+          byUnit[u].t++;
+          if(p){byType[a.type].p++;byUnit[u].p++}
+          else{var k=c.name+'|'+st.name;byStu[k]=(byStu[k]||0)+1}
+        });
+      });
+    });
+  });
+  var rate=total?Math.round(pass/total*100):0;
+  var top=Object.keys(byStu).map(function(k){return{k:k,n:byStu[k]}}).sort(function(a,b){return b.n-a.n}).slice(0,6);
+  return '<div class="card"><h3>'+icon('chart',17)+'作业通过情况</h3><div class="row"><select onchange="COR.statScope=this.value;render()"><option value="all"'+(COR.statScope==='all'?' selected':'')+'>全部单元</option><option value="current"'+(COR.statScope==='current'?' selected':'')+'>当前单元 '+COR.unit+'</option></select></div>'+
+    '<div class="grid g3" style="margin-top:12px"><div class="statcard green"><b>'+rate+'%</b><span>已通过 '+pass+'</span></div><div class="statcard red"><b>'+(total-pass)+'</b><span>未通过</span></div></div>'+
+    '<div class="cor-bar" style="margin-top:12px"><i class="'+(rate<90?'low':'')+'" style="width:'+rate+'%"></i></div></div>'+
+    '<div class="card"><h3>按作业类型</h3>'+Object.keys(byType).map(function(t){var d=byType[t],r=d.t?Math.round(d.p/d.t*100):0;
+      return '<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>'+h(t)+'</b><span class="mini">'+d.p+'/'+d.t+' · '+r+'%</span></div><div class="cor-bar"><i class="'+(r<90?'low':'')+'" style="width:'+r+'%"></i></div></div>'}).join('')+'</div>'+
+    '<div class="card"><h3>Unit 1–10 通过率</h3><div class="cor-unitgrid">'+COR_UNITS.map(function(u){var d=byUnit[u],r=d&&d.t?Math.round(d.p/d.t*100):null;
+      return '<div class="cor-unit '+(u===COR.unit?'on':'')+'"><b>'+u+'</b><div class="cor-bar"><i style="width:'+(r||0)+'%"></i></div><small>'+(r===null?'未布置':r+'%')+'</small></div>'}).join('')+'</div></div>'+
+    '<div class="card"><h3>未通过最多</h3>'+(top.length?top.map(function(x){var p=x.k.split('|');return '<div class="cor-stu"><div class="grow"><b>'+h(p[1])+'</b> <span class="mini">'+h(p[0])+'</span></div><span class="tag red">'+x.n+' 项</span></div>'}).join(''):'<div class="empty">🎉 没有未通过记录</div>')+'</div>';
+};
+
+/* 历史 */
+function corHist(){
+  var hs=corDB().history.filter(function(x){
+    if(COR.histCls!=='all'&&x.classId!==COR.histCls)return false;
+    if(COR.histSearch&&x.name.indexOf(COR.histSearch)<0&&String(x.no).indexOf(COR.histSearch)<0)return false;return true
+  }).slice(0,200);
+  return '<div class="card"><h3>'+icon('clock',17)+'历史操作<span class="grow"></span><span class="mini">最近 '+hs.length+' 条</span></h3>'+
+    '<div class="row"><button class="btn sm'+(COR.histCls==='all'?' on':'')+'" onclick="COR.histCls=\'all\';render()">全部班级</button>'+DB.classes.map(function(c){return '<button class="btn sm'+(COR.histCls===c.id?' on':'')+'" onclick="COR.histCls=\''+c.id+'\';render()">'+h(c.name)+'</button>'}).join('')+'</div>'+
+    '<div class="field" style="margin-top:10px"><input type="text" placeholder="查找姓名/学号" value="'+h(COR.histSearch)+'" oninput="COR.histSearch=this.value;var p=this.selectionStart;render();var e=document.querySelector(\'[placeholder="查找姓名/学号"]\');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}"></div></div>'+
+    '<div class="card">'+(hs.length?hs.map(function(x){
+      return '<div class="cor-stu"><div class="grow"><b>'+h(x.name)+'</b> <span class="mini">'+h(x.unit)+' · '+h(x.type)+' · '+fmtTime(x.ts)+'</span><div>'+
+        (x.from==='pass'?'<span class="tag green">已通过</span>':x.from?'<span class="tag red">未通过</span>':'<span class="tag">未登记</span>')+' → '+(x.to==='pass'?'<span class="tag green">已通过</span>':'<span class="tag red">未通过</span>')+'</div></div>'+
+        '<button class="btn sm" onclick="corUndo(\''+x.id+'\')">撤销</button></div>'
+    }).join(''):'<div class="empty">暂无操作记录</div>')+'</div>';
+};
+
+/* 设置 */
+function corSetup(){
+  var d=corDB();
+  return '<div class="card"><h3>模式</h3><div class="row"><button class="btn sm'+(d.mode==='teacher'?' on':'')+'" onclick="corMode(\'teacher\')">教师模式</button>'+
+    '<button class="btn sm'+(d.mode==='student'?' on':'')+'" onclick="corMode(\'student\')">学生自助模式</button>'+
+    '<button class="btn sm" onclick="corFull()">全屏展示</button></div>'+
+    '<div class="mini" style="margin-top:8px">学生模式：学生点自己姓名 → 点作业状态即可登记，自动保存在工作台。名单直接使用「学生管理」里的班级名册。</div>'+
+    '<div class="field" style="margin-top:10px">教师密码（退出学生模式用）<input type="text" id="corPin" value="'+h(d.pin)+'"></div><button class="btn sm" onclick="var v=$(\'#corPin\').value.trim();if(v){corDB().pin=v;save();toast(\'密码已保存\',\'ok\')}">保存密码</button></div>'+
+    '<div class="card"><h3>作业项目</h3><div class="field"><textarea id="corTypes" style="min-height:110px">'+h(d.types.join('\n'))+'</textarea></div><button class="btn pri sm" onclick="corSaveTypes()">保存项目</button><div class="mini" style="margin-top:8px">每行一个。作业项目按单元自动布置：1号本/2号本/课文默写布置到所有单元；校本卷/补充抄写布置到 U3、U5、U8。</div></div>'+
+    '<div class="card"><h3>数据</h3><div class="mini">作业订正的数据已经并入工作台的 DB，会自动跟随「设置 → 数据与备份」的导出/导入一起备份，不需要单独备份。</div>'+
+    '<div class="row" style="margin-top:10px"><button class="btn sm" onclick="go(\'set\');setTimeout(function(){setTab(\'set\',\'data\')},80)">去工作台备份</button><button class="btn sm" onclick="corClearAll()">清空订正记录</button></div></div>';
+};
+
+/* 学生自助 */
+function corStudentPage(){
+  var c=DB.classes.filter(function(x){return x.id===COR.cls})[0]||curClass();if(!c)return '<div class="empty">暂无班级</div>';
+  var as=corAssign(c.id,COR.unit),list=c.students.filter(function(st){return !COR.selfSearch||st.name.indexOf(COR.selfSearch)>=0||String(st.no).indexOf(COR.selfSearch)>=0});
+  var html='<div class="cor-mode">🙋 学生自助登记：先点自己的姓名，再点每项作业的「通过 / 未通过」</div>'+
+    '<div class="card"><div class="row"><div class="grow"><div class="field">班级</div><select onchange="COR.cls=this.value;COR.selfStudent=\'\';render()">'+DB.classes.map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>'+h(x.name)+'</option>'}).join('')+'</select></div>'+
+    '<div class="grow"><div class="field">单元</div><select onchange="COR.unit=this.value;COR.selfStudent=\'\';render()">'+COR_UNITS.map(function(u){return '<option'+(u===COR.unit?' selected':'')+'>'+u+'</option>'}).join('')+'</select></div></div>'+
+    '<div class="field" style="margin-top:10px"><input type="text" placeholder="输入姓名或学号" value="'+h(COR.selfSearch)+'" oninput="COR.selfSearch=this.value;var p=this.selectionStart;render();var e=document.querySelector(\'[placeholder="输入姓名或学号"]\');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}"></div></div>';
+  if(!COR.selfStudent){
+    html+='<div class="card"><h3>请选择你的姓名 <span class="grow"></span><span class="mini">'+list.length+' 人</span></h3><div class="cor-seatgrid">'+
+      list.map(function(st){var done=as.every(function(a){return corRec(a,st.id)==='pass'});
+        return '<button class="cor-seat '+(done?'green':'red')+'" onclick="COR.selfStudent=\''+st.id+'\';render()">'+h(st.name)+'<small class="mini">'+h(st.no)+'</small></button>'}).join('')+'</div></div>';
+  }else{
+    var st=c.students.filter(function(x){return x.id===COR.selfStudent})[0]||c.students[0];
+    html+='<div class="card"><h3>'+h(st.name)+' · '+h(st.no)+'号<span class="grow"></span><button class="btn sm" onclick="COR.selfStudent=\'\';COR.selfSearch=\'\';render()">换个同学</button></h3>'+
+      '<div class="mini" style="margin-bottom:10px">'+h(c.name)+' · '+COR.unit+' · 点完自动保存</div>'+
+      as.map(function(a){var p=corRec(a,st.id)==='pass';return '<div class="cor-stu"><div class="grow"><b>'+h(a.type)+'</b><div class="mini">当前：'+(p?'已通过':'未通过')+'</div></div>'+
+        '<button class="btn sm '+(p?'on':'')+'" onclick="corSet(corAssign(\''+c.id+'\',\''+COR.unit+'\').filter(function(x){return x.type===\''+a.type+'\'})[0],\''+st.id+'\',\'pass\');render()">✅ 通过</button>'+
+        '<button class="btn sm '+(!p?'on':'')+'" onclick="corSet(corAssign(\''+c.id+'\',\''+COR.unit+'\').filter(function(x){return x.type===\''+a.type+'\'})[0],\''+st.id+'\',\'fail\');render()">❌ 未通过</button></div>'}).join('')+'</div>';
+  }
+  html+='<div class="row"><button class="btn sm" onclick="corExitStudent()">退出学生模式（教师密码）</button></div>';
+  return html;
+};
+
+/* 操作 */
+function corMode(m){if(m==='student'){corDB().mode='student';COR.selfStudent='';save();render();toast('已进入学生自助模式','ok')}
+  else{var v=prompt('请输入教师密码');if(v===corDB().pin){corDB().mode='teacher';save();render();toast('已进入教师模式','ok')}else toast('密码不正确','err')}}
+function corExitStudent(){var v=prompt('请输入教师密码');if(v===corDB().pin){corDB().mode='teacher';save();render();toast('已进入教师模式','ok')}else toast('密码不正确','err')}
+function corFull(){try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}}
+function corSaveTypes(){var v=$('#corTypes').value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);if(!v.length){toast('至少保留一个项目','err');return}corDB().types=v;save();render();toast('作业项目已保存','ok')}
+function corUndo(id){var d=corDB(),i=d.history.findIndex(function(x){return x.id===id});if(i<0)return;var x=d.history[i],k=x.classId+'|'+x.unit+'|'+x.type+'|'+x.sid;
+  if(x.from==='pass')d.records[k]={status:'pass',ts:Date.now()};else delete d.records[k];
+  d.history.splice(i,1);save();render();toast('已撤销','ok')}
+function corBatch(){var c=DB.classes.filter(function(x){return x.id===COR.cls})[0]||curClass(),as=corAssign(c.id,COR.unit).filter(function(a){return a.type===COR.batchHw});
+  if(!as.length){toast('该项目本单元未布置','err');return}ask('把 '+h(c.name)+' '+COR.unit+' 的「'+h(COR.batchHw)+'」全部标为'+(COR.batchStatus==='pass'?'已通过':'未通过')+'？',function(){as.forEach(function(a){c.students.forEach(function(st){corSet(a,st.id,COR.batchStatus,true)})});save();render();toast('已应用到全班','ok')})}
+function corClearUnit(){var c=DB.classes.filter(function(x){return x.id===COR.cls})[0]||curClass();ask('清空 '+h(c.name)+' '+COR.unit+' 的全部订正状态？历史记录会保留。',function(){var d=corDB();corAssign(c.id,COR.unit).forEach(function(a){c.students.forEach(function(st){var k=a.id+'|'+st.id,old=d.records[k]?d.records[k].status:null;if(!old)return;delete d.records[k];d.history.unshift({id:uid(),ts:Date.now(),classId:c.id,unit:a.unit,type:a.type,sid:st.id,name:st.name,no:st.no,from:old,to:'fail'})})});save();render();toast('已清空本单元','ok')},{danger:true})}
+function corOwe(){var c=DB.classes.filter(function(x){return x.id===COR.cls})[0]||curClass(),as=corAssign(c.id,COR.unit);
+  var arr=c.students.map(function(st){var items=as.filter(function(a){return corRec(a,st.id)!=='pass'});return{st:st,n:items.length,items:items.map(function(a){return a.type})}}).filter(function(x){return x.n>0}).sort(function(a,b){return b.n-a.n});
+  modal({title:'欠作业总览 · '+c.name+' '+COR.unit,body:arr.length?arr.map(function(x){return '<div class="cor-stu"><div class="grow"><b>'+h(x.st.name)+'</b> <span class="mini">'+h(x.st.no)+'号</span><div class="mini">'+x.items.map(h).join('、')+'</div></div><span class="tag red">'+x.n+' 项</span></div>'}).join(''):'<div class="empty">🎉 全部通过</div>'})}
+function corQuick(){var c=DB.classes.filter(function(x){return x.id===COR.cls})[0]||curClass(),as=corAssign(c.id,COR.unit),idx=0;
+  function step(){if(idx>=c.students.length||!as.length){closeTopModal();render();toast('快速登记完成','ok');return}var st=c.students[idx],pending=as.filter(function(a){return corRec(a,st.id)!=='pass'});
+    var body='<div class="mini">第 '+(idx+1)+'/'+c.students.length+' 位 · 剩余 '+pending.length+' 项</div><h3 style="margin:8px 0">'+h(st.name)+' · '+h(st.no)+'号</h3>'+
+      (pending.length?pending.map(function(a){return '<div class="cor-stu"><div class="grow">'+h(a.type)+'</div><button class="btn sm on" onclick="corQuickPass(\''+a.type+'\',\''+st.id+'\')">标为通过</button></div>'}).join(''):'<div class="empty">✅ 全部通过</div>')+
+      '<div class="row" style="margin-top:12px"><button class="btn sm" onclick="corQuickIdx(-1)">上一位</button><button class="btn pri sm" onclick="corQuickIdx(1)">下一位</button></div>';
+    modal({title:'快速登记',body:body,sticky:true})}
+  window._corQuick={c:c,as:as,step:step};step()}
+function corQuickPass(t,sid){var q=window._corQuick,a=q.as.filter(function(x){return x.type===t})[0];corSet(a,sid,'pass',true);save();q.step()}
+function corQuickIdx(d){var q=window._corQuick;q.c=q.c;q.idx=(window._corQuickIdx||0)+d;window._corQuickIdx=q.idx;
+  if(q.idx<0)window._corQuickIdx=0;var st=q.c.students[window._corQuickIdx];if(!st){closeTopModal();render();return}
+  var as=q.as,pending=as.filter(function(a){return corRec(a,st.id)!=='pass'});
+  var body='<div class="mini">第 '+(window._corQuickIdx+1)+'/'+q.c.students.length+' 位 · 剩余 '+pending.length+' 项</div><h3 style="margin:8px 0">'+h(st.name)+' · '+h(st.no)+'号</h3>'+
+    (pending.length?pending.map(function(a){return '<div class="cor-stu"><div class="grow">'+h(a.type)+'</div><button class="btn sm on" onclick="corQuickPass2(\''+a.type+'\',\''+st.id+'\')">标为通过</button></div>'}).join(''):'<div class="empty">✅ 全部通过</div>')+
+    '<div class="row" style="margin-top:12px"><button class="btn sm" onclick="corQuickIdx(-1)">上一位</button><button class="btn pri sm" onclick="corQuickIdx(1)">下一位</button></div>';
+  closeTopModal();modal({title:'快速登记',body:body,sticky:true})}
+function corQuickPass2(t,sid){var q=window._corQuick,a=q.as.filter(function(x){return x.type===t})[0];corSet(a,sid,'pass',true);save();corQuickIdx(0)}
+function corClearAll(){ask('清空全部作业订正记录和历史？班级名册与作业项目保留。',function(){corDB().records={};corDB().history=[];save();render();toast('已清空订正记录','ok')},{danger:true})}
+function corExportCSV(){var rows=corRows();if(!rows.length){toast('没有未通过记录','err');return}
+  var lines=[['班级','学号','姓名','单元','作业','状态'].join(',')];rows.forEach(function(r){lines.push([r.className,r.no,r.name,r.unit,r.type,'未通过'].join(','))});
+  dlFile('作业订正-未通过清单.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');toast('已导出 CSV','ok')}
+function corCopyList(){var rows=corRows();if(!rows.length){toast('没有未通过记录','err');return}
+  var g={};rows.forEach(function(r){var kk=r.className+' '+r.name;(g[kk]=g[kk]||[]).push(r.unit+' '+r.type)});
+  var txt=Object.keys(g).map(function(kk){return kk+'：'+g[kk].join('、')}).join('\n');
+  try{navigator.clipboard.writeText(txt).then(function(){toast('清单已复制','ok')},function(){corFallbackCopy(txt)})}catch(e){corFallbackCopy(txt)}}
+function corFallbackCopy(txt){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('清单已复制','ok')}catch(e){toast('复制失败','err')}t.remove()}
+function dlFile(name,content,type){try{var b=new Blob([content],{type:type||'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){toast('导出失败','err')}}
+function fmtTime(ts){var d=new Date(ts),p=function(n){return String(n).padStart(2,'0')};return (d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
 
 
 /* ===================== 启动引导 ===================== */
