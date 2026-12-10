@@ -3283,6 +3283,61 @@ function showMiss(id){
 }
 function scToggleMiss(id){UI.sel.scMissOnly=(UI.sel.scMissOnly===id)?'':id;render()}
 
+/* 可点击的 KPI（带点击事件） */
+function scKpiClick(t,v,col,onclick){
+  return '<div class="kpi" style="cursor:pointer" onclick="'+onclick+'" title="点开看名单"><b'+(col?' style="color:'+col+'"':'')+'>'+v+'</b><span>'+t+'</span></div>';
+}
+/* 取某个分数段的学生（bandIndex 对应 bands() 的顺序：0不及格 1及格 2中等 3良好 4优秀）
+   lo/hi 用比例，和 bands() 完全一致；缺考不算进来 */
+function bandStudents(e,bi){
+  var defs=[[0,.6],[.6,.7],[.7,.8],[.8,.9],[.9,1.001]],d=defs[bi];if(!d)return [];
+  var f=nb(e.full,100),lo=f*d[0],hi=f*d[1],c=classById(e.classId);if(!c)return [];
+  return studs(c).filter(function(s){
+    var v=e.scores?e.scores[s.id]:null;
+    return v!=null&&v!==''&&nb(v)>=lo&&nb(v)<hi;
+  });
+}
+/* 按名单类型取学生：band0-4=分数段；fail=不及格(<及格线)；pass=及格(>=及格线)；good=优秀(>=优秀线) */
+function scoreListBy(id,key){
+  var e=examById(id);if(!e)return {name:'',list:[]};
+  var c=classById(e.classId);if(!c)return {name:'',list:[]};
+  var ss=studs(c),pl=passLine(e),gl=goodLine(e);
+  function withScore(){return ss.filter(function(s){var v=e.scores?e.scores[s.id]:null;return v!=null&&v!==''})}
+  var names=['不及格','及格','中等','良好','优秀'];
+  if(key==='fail')return {name:'不及格',list:withScore().filter(function(s){return nb(e.scores[s.id])<pl})};
+  if(key==='pass')return {name:'及格及以上',list:withScore().filter(function(s){return nb(e.scores[s.id])>=pl})};
+  if(key==='good')return {name:'优秀',list:withScore().filter(function(s){return nb(e.scores[s.id])>=gl})};
+  var bi=parseInt(key,10);
+  return {name:names[bi]||'',list:bandStudents(e,bi)};
+}
+/* 点 KPI / 分数段 → 弹窗显示人名。key: 0-4 分数段 / fail / pass / good */
+function showScoreBand(id,key){
+  var e=examById(id);if(!e)return;
+  var o=scoreListBy(id,String(key)),l=o.list;
+  if(!l.length){toast(o.name+'这一段没有人','ok');return}
+  modal({title:o.name+'名单 · '+e.name,
+    body:'<div class="alert blue">'+icon('bell',18)+'<div class="grow">共 <b>'+l.length+'</b> 人属于「'+o.name+'」。点名字看档案。</div></div>'+
+      '<div class="row" style="flex-wrap:wrap;gap:6px">'+l.map(function(s){
+        var v=e.scores[s.id];
+        return '<span class="chip" style="min-height:36px" onclick="closeModal();openStu(\''+s.id+'\')">'+(s.no?s.no+' ':'')+h(sname(s))+' <b style="margin-left:4px">'+h(v)+'</b></span>'}).join('')+'</div>',
+    footer:'<button class="btn" onclick="closeModal()">关闭</button>'+
+      '<button class="btn pri" onclick="copyText(\'【'+h(e.name)+'】'+o.name+'（'+l.length+'人）：'+l.map(function(s){return (s.no?s.no+' ':'')+sname(s)+' '+e.scores[s.id]}).join('、')+'\',\'名单已复制\')">复制名单</button>'});
+}
+/* 录分表排序：''=学号 scoreDesc=分数高→低 scoreAsc=分数低→高 name=姓名 */
+function scSortedStudents(e,ss){
+  var mode=UI.sel.scSort||'',arr=ss.slice();
+  if(mode==='scoreDesc'||mode==='scoreAsc'){
+    var desc=(mode==='scoreDesc');
+    arr.sort(function(x,y){
+      var vx=e.scores?e.scores[x.id]:null,vy=e.scores?e.scores[y.id]:null;
+      var ax=(vx==null||vx==='')?-1:nb(vx),ay=(vy==null||vy==='')?-1:nb(vy);
+      return desc?(ay-ax):(ax-ay);
+    });
+  }else if(mode==='name'){arr.sort(function(x,y){return sname(x).localeCompare(sname(y),'zh')})}
+  return arr;
+}
+function scSetSort(id,mode){UI.sel.scSort=(UI.sel.scSort===mode?'':mode);render()}
+
 RENDER.score=function(){
   if(!DB.classes.length)return '<div class="card"><div class="empty">先到「班级」建一个班</div></div>';
   var tab=curTab('score','list');
@@ -3344,8 +3399,20 @@ function scEntry(e){
   var hasPt=(e.pts||[]).length>0;
   var miss=missList(e);
   var only=(UI.sel.scMissOnly===e.id);
-  var showSS=only?miss:ss;
+  var showSS=scSortedStudents(e,only?miss:ss);
   var missNames=miss.map(function(s){return sname(s)}).join('、');
+  var bd=bands(e);
+  var sortMode=UI.sel.scSort||'';
+  var sortBtns='<div class="row tight" style="margin-bottom:8px;flex-wrap:wrap;align-items:center">'+
+    '<span class="mini" style="margin-right:4px">排序：</span>'+
+    '<button class="btn sm'+(!sortMode?' on':'')+'" onclick="scSetSort(\''+e.id+'\',\'\')">按学号</button>'+
+    '<button class="btn sm'+(sortMode==='scoreDesc'?' on':'')+'" onclick="scSetSort(\''+e.id+'\',\'scoreDesc\')">'+icon('down',12)+'分数高→低</button>'+
+    '<button class="btn sm'+(sortMode==='scoreAsc'?' on':'')+'" onclick="scSetSort(\''+e.id+'\',\'scoreAsc\')">'+icon('up',12)+'分数低→高</button>'+
+    '<button class="btn sm'+(sortMode==='name'?' on':'')+'" onclick="scSetSort(\''+e.id+'\',\'name\')">按姓名</button></div>';
+  var bandBtns='<div class="row tight" style="margin-bottom:8px;flex-wrap:wrap;align-items:center">'+
+    '<span class="mini" style="margin-right:4px">分数段（点一下看是谁）：</span>'+
+    bd.map(function(b,i){return '<button class="btn sm" onclick="showScoreBand(\''+e.id+'\','+i+')" title="'+b.r+' 分">'+h(b.t)+' <b style="margin-left:3px">'+b.n+'</b></button>'}).join('')+
+    '</div>';
   return '<div class="card"><h3>'+icon('edit',18)+'录分 · '+h(e.name)+'<span class="grow"></span>'+
     '<button class="btn sm'+(miss.length?' danger':'')+'" onclick="scToggleMiss(\''+e.id+'\')">'+icon('eye',15)+(only?'显示全部':'只看未录入（'+miss.length+'）')+'</button>'+
     '<button class="btn sm pri" onclick="pasteScores(\''+e.id+'\')">'+icon('up',15)+'整列粘贴分数</button>'+
@@ -3354,10 +3421,13 @@ function scEntry(e){
     '<div class="alert blue">'+icon('hand',18)+'<div class="grow">按学号顺序念分数，输完一个按 <b>回车</b> 自动跳到下一个。<b>不及格标红、优秀标绿</b>，一眼看到要盯谁。<br>从 Excel 里整列复制过来更快，点「整列粘贴分数」。</div></div>'+
     (miss.length?'<div class="alert orange">'+icon('bell',18)+'<div class="grow"><b>还有 '+miss.length+' 人没录分数：</b>'+h(missNames)+'</div>'+
       '<button class="btn sm" onclick="copyText(\'【'+h(e.name)+'】还没录入：'+missNames+'\',\'名单已复制\')">'+icon('copy',14)+'复制</button></div>':'')+
-    '<div class="grid g4 keep2" style="margin-bottom:10px">'+
-      attKpi('平均分',st.avg,'')+attKpi('及格率',st.pass+'%',st.pass<80?'var(--red)':'var(--green)')+
-      attKpi('优秀率',st.good+'%','var(--green)')+attKpi('不及格人数',st.fail,st.fail?'var(--red)':'')+
+    '<div class="grid g4 keep2" style="margin-bottom:8px">'+
+      attKpi('平均分',st.avg,'')+
+      scKpiClick('及格率（点看名单）',st.pass+'%',st.pass<80?'var(--red)':'var(--green)','showScoreBand(\''+e.id+'\',\'pass\')')+
+      scKpiClick('优秀率（点看名单）',st.good+'%','var(--green)','showScoreBand(\''+e.id+'\',\'good\')')+
+      scKpiClick('不及格人数（点看名单）',st.fail,st.fail?'var(--red)':'','showScoreBand(\''+e.id+'\',\'fail\')')+
     '</div>'+
+    bandBtns+sortBtns+
     (only?'<div class="mini" style="margin-bottom:6px;color:var(--orange)">正在只看未录入（'+showSS.length+' 人），录完点右上角「显示全部」恢复。</div>':'')+
     '<div class="tbwrap" style="max-height:60vh"><table><thead><tr><th style="width:52px">学号</th><th class="stick1" style="width:92px">姓名</th>'+
       '<th style="width:110px">总分（/'+nb(e.full,100)+'）</th>'+
